@@ -21,9 +21,10 @@ jobs:
       - name: Create Deploy Folder
         run: |
           mkdir deploy
-          cp frontend/templates/index.html deploy/index.html
-          cp -r frontend/static deploy/static
-
+          cp frontend/index.html deploy/
+          cp frontend/style.css deploy/
+          cp frontend/script.js deploy/
+      
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:

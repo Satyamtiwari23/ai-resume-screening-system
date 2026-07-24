@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify
 from flask_cors import CORS
 import os
 
@@ -24,11 +24,7 @@ print(os.path.exists(os.path.join(BASE_DIR, "frontend")))
 print(os.path.exists(os.path.join(BASE_DIR, "frontend", "templates", "index.html")))
 print("=" * 50)
 
-app = Flask(
-    __name__,
-    template_folder=os.path.join(BASE_DIR, "frontend", "templates"),
-    static_folder=os.path.join(BASE_DIR, "frontend", "static")
-)
+app = Flask(__name__)
 CORS(app)
 
 UPLOAD_FOLDER = "uploads"
@@ -220,7 +216,10 @@ def process_resume(file, jd_data=None):
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return jsonify({
+        "status": "Backend Running",
+        "message": "AI Resume Screening System API"
+    })
 
 
 @app.route("/upload", methods=["POST"])
