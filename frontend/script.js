@@ -99,7 +99,6 @@ fileInput.addEventListener("change", () => {
             )) {
                 uploadedFiles.push(file);
             }
-            document.getElementById("studentSidebar").classList.remove("hidden");
         });
 
     }
