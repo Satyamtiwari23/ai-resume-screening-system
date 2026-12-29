@@ -11,7 +11,7 @@ const API_BASE =
     window.location.hostname === "127.0.0.1" ||
     window.location.hostname === "localhost"
         ? "http://127.0.0.1:5001"
-        : "https://ai-resume-screening-system-iv0e.on0.com";
+        : "https://ai-resume-screening-system-iv0e.onrender.com";
 
 if (jobRequirements) {
     jobRequirements.style.display = "block";
