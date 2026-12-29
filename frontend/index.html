@@ -1,821 +1,630 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>AI Resume Screening System</title>
-
-    <link rel="stylesheet" href="style.css">
-
+    <title>ResumeIQ | AI Resume Screening System</title>
+    <meta name="description" content="Upload PDF resumes and get an ATS score, skill gaps, a hiring verdict and interview questions for every candidate.">
+    <meta name="theme-color" content="#2f5bff">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%232f5bff%27/%3E%3Cstop offset=%271%27 stop-color=%27%2300b8a9%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Cpath d=%27M22 16h14l8 8v24H22z%27 fill=%27%23fff%27/%3E%3Cpath d=%27M28 36l5 5 9-11%27 fill=%27none%27 stroke=%27%232f5bff%27 stroke-width=%274%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-
+    <link rel="stylesheet" href="style.css">
 </head>
+<body data-mode="hr">
+    <script>try{if(localStorage.getItem("auth_token")||sessionStorage.getItem("auth_token"))document.body.classList.add("authed")}catch(e){}</script>
 
-<body>
+    <!-- ============ Account screens ============ -->
+    <section id="authView" class="auth" aria-label="Account">
 
-    <!-- Loading Overlay -->
+        <aside class="auth-side">
+            <div class="blob b1"></div><div class="blob b2"></div><div class="grid-bg"></div>
 
+            <a class="brand" href="#"><span class="brand-mark"><i class="fa-solid fa-file-circle-check"></i></span><span class="brand-name">Resume<em>IQ</em></span></a>
+
+            <div class="auth-copy">
+                <h2>Every score comes with its reasons.</h2>
+                <div class="tips" id="authTips">
+                    <p class="tip active">Batch-screen PDF resumes and get a ranked shortlist.</p>
+                    <p class="tip">See matched and missing skills for every candidate.</p>
+                    <p class="tip">Export reports to PDF or Excel when you're done.</p>
+                </div>
+                <div class="tip-dots" id="tipDots"><i class="on"></i><i></i><i></i></div>
+            </div>
+
+            <div class="auth-visual" aria-hidden="true">
+                <div class="sheet-wrap">
+                    <div class="sheet">
+                        <div class="laser"></div>
+                        <div class="sheet-head">
+                            <span class="avatar"></span>
+                            <div><i class="bar w60"></i><i class="bar w40 soft"></i></div>
+                        </div>
+                        <i class="bar w90"></i><i class="bar w75"></i>
+                        <div class="tags">
+                            <span class="tag match">Python</span><span class="tag match">SQL</span><span class="tag miss">Docker</span>
+                        </div>
+                        <i class="bar w80"></i><i class="bar w55"></i>
+                    </div>
+                    <div class="float f-score"><span class="ring"></span><div><small>ATS score</small><b>Strong match</b></div></div>
+                    <span class="sample">Sample</span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="auth-main">
+            <button type="button" id="authTheme" class="theme-btn auth-theme" aria-label="Toggle theme">🌙</button>
+
+            <div class="auth-card" id="authCard" data-show="login">
+
+                <div class="auth-tabs" id="authTabs" data-tab="login" role="tablist">
+                    <button type="button" class="at-btn" data-view-go="login" role="tab">Log in</button>
+                    <button type="button" class="at-btn" data-view-go="signup" role="tab">Sign up</button>
+                    <span class="at-thumb"></span>
+                </div>
+
+                <!-- Log in -->
+                <form class="view" data-view="login" id="loginForm" novalidate>
+                    <h1>Welcome back</h1>
+                    <p class="sub">Log in to screen resumes and review your results.</p>
+
+                    <div class="field">
+                        <label for="loginEmail">Email</label>
+                        <input id="loginEmail" type="email" autocomplete="email" placeholder="you@company.com">
+                        <small class="err" aria-live="polite"></small>
+                    </div>
+
+                    <div class="field">
+                        <div class="label-row">
+                            <label for="loginPassword">Password</label>
+                            <button type="button" class="link" data-view-go="forgot">Forgot password?</button>
+                        </div>
+                        <div class="pw">
+                            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password">
+                            <button type="button" class="pw-toggle" aria-label="Show password">Show</button>
+                        </div>
+                        <small class="caps" hidden>Caps Lock is on</small>
+                        <small class="err" aria-live="polite"></small>
+                    </div>
+
+                    <label class="check"><input type="checkbox" id="rememberMe" checked><i></i><span>Keep me signed in on this device</span></label>
+
+                    <p class="form-msg" role="alert"></p>
+                    <button class="auth-btn" type="submit"><span>Log in</span></button>
+                    <p class="alt-line">New to ResumeIQ? <button type="button" class="link" data-view-go="signup">Create an account</button></p>
+                </form>
+
+                <!-- Sign up -->
+                <form class="view" data-view="signup" id="signupForm" novalidate hidden>
+                    <h1>Create your account</h1>
+                    <p class="sub">It takes a minute. Then you can start screening.</p>
+
+                    <div class="field">
+                        <label for="signupName">Full name</label>
+                        <input id="signupName" type="text" autocomplete="name" placeholder="Your name">
+                        <small class="err" aria-live="polite"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="signupEmail">Email</label>
+                        <input id="signupEmail" type="email" autocomplete="email" placeholder="you@company.com">
+                        <small class="err" aria-live="polite"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="signupPassword">Password</label>
+                        <div class="pw">
+                            <input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+                            <button type="button" class="pw-toggle" aria-label="Show password">Show</button>
+                        </div>
+                        <div class="strength" id="signupStrength" data-level="0"><i></i><i></i><i></i><i></i></div>
+                        <small class="hint" id="signupHint">Use 8+ characters with letters and numbers.</small>
+                        <small class="err" aria-live="polite"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="signupConfirm">Confirm password</label>
+                        <div class="pw">
+                            <input id="signupConfirm" type="password" autocomplete="new-password" placeholder="Repeat your password">
+                            <button type="button" class="pw-toggle" aria-label="Show password">Show</button>
+                        </div>
+                        <small class="err" aria-live="polite"></small>
+                    </div>
+
+                    <p class="form-msg" role="alert"></p>
+                    <button class="auth-btn" type="submit"><span>Create account</span></button>
+                    <p class="alt-line">Already have an account? <button type="button" class="link" data-view-go="login">Log in</button></p>
+                </form>
+
+                <!-- Forgot password -->
+                <form class="view" data-view="forgot" id="forgotForm" novalidate hidden>
+                    <button type="button" class="back" data-view-go="login">← Back to log in</button>
+                    <h1>Forgot your password?</h1>
+                    <p class="sub">Enter your email and we'll send you a link to choose a new one.</p>
+
+                    <div class="field">
+                        <label for="forgotEmail">Email</label>
+                        <input id="forgotEmail" type="email" autocomplete="email" placeholder="you@company.com">
+                        <small class="err" aria-live="polite"></small>
+                    </div>
+
+                    <p class="form-msg" role="alert"></p>
+                    <button class="auth-btn" type="submit"><span>Send reset link</span></button>
+                </form>
+
+                <!-- Link sent -->
+                <div class="view center-view" data-view="sent" hidden>
+                    <div class="mail" aria-hidden="true"><i class="m-back"></i><i class="m-letter"></i><i class="m-front"></i></div>
+                    <h1>Check your inbox</h1>
+                    <p class="sub">If an account exists for <b id="sentEmail">your email</b>, a reset link is on its way. It stays valid for 30 minutes.</p>
+                    <p class="form-msg" role="alert" id="sentMsg"></p>
+                    <button type="button" class="auth-btn ghost" id="resendBtn"><span>Resend link</span></button>
+                    <p class="alt-line"><button type="button" class="link" data-view-go="login">Back to log in</button></p>
+                </div>
+
+                <!-- Reset password -->
+                <form class="view" data-view="reset" id="resetForm" novalidate hidden>
+                    <h1>Choose a new password</h1>
+                    <p class="sub">Pick something you haven't used before.</p>
+
+                    <div class="field">
+                        <label for="resetPassword">New password</label>
+                        <div class="pw">
+                            <input id="resetPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+                            <button type="button" class="pw-toggle" aria-label="Show password">Show</button>
+                        </div>
+                        <div class="strength" id="resetStrength" data-level="0"><i></i><i></i><i></i><i></i></div>
+                        <small class="hint" id="resetHint">Use 8+ characters with letters and numbers.</small>
+                        <small class="err" aria-live="polite"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="resetConfirm">Confirm new password</label>
+                        <div class="pw">
+                            <input id="resetConfirm" type="password" autocomplete="new-password" placeholder="Repeat your password">
+                            <button type="button" class="pw-toggle" aria-label="Show password">Show</button>
+                        </div>
+                        <small class="err" aria-live="polite"></small>
+                    </div>
+
+                    <p class="form-msg" role="alert"></p>
+                    <button class="auth-btn" type="submit"><span>Update password</span></button>
+                    <p class="alt-line"><button type="button" class="link" data-view-go="forgot">Request a new link</button></p>
+                </form>
+
+                <!-- Done -->
+                <div class="view center-view" data-view="done" hidden>
+                    <svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg>
+                    <h1>Password updated</h1>
+                    <p class="sub">You can now log in with your new password.</p>
+                    <button type="button" class="auth-btn" data-view-go="login"><span>Go to log in</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loader -->
     <div id="loader" class="loader hidden">
-
         <div class="loader-box">
+            <div class="scan-doc"><i></i><i></i><i></i><i></i><b></b></div>
+            <h2>Analyzing resumes</h2>
+            <p id="loaderText">Reading PDFs</p>
+            <div class="loader-bar"><i></i></div>
+        </div>
+    </div>
 
-            <div class="spinner"></div>
+    <div id="toast" class="toast hidden">Resume uploaded successfully</div>
 
-            <h2>Analyzing Resume...</h2>
+    <!-- Floating nav -->
+    <header class="nav">
+        <a class="brand" href="#top"><span class="brand-mark"><i class="fa-solid fa-file-circle-check"></i></span><span class="brand-name">Resume<em>IQ</em></span></a>
+        <!-- Mode switch is rendered here by script.js -->
+        <div id="sidebarMode" class="mode-mount"></div>
+        <button id="themeBtn" class="theme-btn" aria-label="Toggle theme">🌙</button>
+        <button id="menuBtn" class="menu-btn" aria-label="Open settings" aria-expanded="false" aria-controls="drawer"><span class="burger"><i></i><i></i><i></i></span></button>
+    </header>
 
-            <p id="loaderText">Initializing...</p>
-
+    <!-- Settings drawer -->
+    <div id="scrim" class="scrim"></div>
+    <aside id="drawer" class="drawer" aria-label="Settings" inert>
+        <div class="drawer-head">
+            <h2>Settings</h2>
+            <button type="button" id="closeDrawer" class="drawer-close" aria-label="Close settings">×</button>
         </div>
 
-    </div>
+        <div class="drawer-body">
+            <section class="set-group">
+                <h3>Account</h3>
+                <div class="acct">
+                    <span class="acct-avatar" id="acctAvatar">?</span>
+                    <div><b id="acctName">-</b><small id="acctEmail">-</small></div>
+                </div>
+                <button type="button" id="logoutBtn" class="drawer-btn danger"><b>Log out</b><small>You'll need to log in again to analyze resumes.</small></button>
+            </section>
 
+            <section class="set-group">
+                <h3>Appearance</h3>
+                <div class="theme-seg" role="group" aria-label="Theme">
+                    <button type="button" data-theme="light">☀️ Light</button>
+                    <button type="button" data-theme="dark">🌙 Dark</button>
+                    <button type="button" data-theme="system">System</button>
+                </div>
+                <label class="switch-row">
+                    <span><b>Reduce animations</b><small>Turns off scanning, scrolling and hover motion.</small></span>
+                    <input type="checkbox" id="calmToggle">
+                    <i class="switch"></i>
+                </label>
+            </section>
 
+            <section class="set-group">
+                <h3>Data</h3>
+                <button type="button" id="drawerReset" class="drawer-btn"><b>Reset analysis</b><small>Clears files, job details and results.</small></button>
+                <button type="button" id="drawerPrefs" class="drawer-btn"><b>Reset preferences</b><small>Restores theme and animation settings.</small></button>
+            </section>
 
-    <!-- Toast -->
+            <section class="set-group about">
+                <h3>About</h3>
+                <p><b>ResumeIQ</b> · AI Resume Screening System</p>
+                <p class="ver">Version 1.0</p>
+                <p>Built with HTML, CSS, JavaScript and Flask.</p>
+            </section>
+        </div>
+    </aside>
 
-    <div id="toast" class="toast hidden">
+    <main id="top">
 
-        Resume Uploaded Successfully
+        <!-- Hero -->
+        <section class="hero">
+            <div class="blob b1"></div><div class="blob b2"></div><div class="grid-bg"></div>
 
-    </div>
-
-
-
-    <!-- Sidebar -->
-
-    <div id="sidebarMode"></div>
-
-
-
-    <!-- Main -->
-
-    <div class="main">
-
-        <!-- Top Navbar -->
-
-        <header class="topbar">
-
-            <button id="menuBtn">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-
-            <h1>
-                AI Resume Screening System
-            </h1>
-
-            <div class="topbar-right">
-
-                <button id="themeBtn">
-                    🌙
-                </button>
-
+            <div class="hero-copy">
+                <p class="pill"><span class="dot"></span> PDF in, ranked shortlist out</p>
+                <h1>Resume screening that <span class="underline">shows its work.</span></h1>
+                <p class="lead">Upload PDF resumes, describe the role, and get an ATS score, skill gaps, a hiring verdict and interview questions for every candidate.</p>
+                <div class="cta-row">
+                    <button type="button" class="cta" data-go="hr"><i class="fa-solid fa-users"></i> Screen candidates</button>
+                    <button type="button" class="cta ghost" data-go="student"><i class="fa-solid fa-file-pen"></i> Check my resume</button>
+                </div>
             </div>
 
-        </header>
-
-
-
-        <!-- Upload Card -->
-
-        <section class="card">
-
-            <h2 id="uploadHeading">Upload Resume</h2>
-
-            <div class="drop-area" id="dropArea">
-
-                <i class="fa-solid fa-cloud-arrow-up"></i>
-
-                <h3 id="uploadTitle">
-
-                    Drag & Drop Resume Here
-
-                </h3>
-
-                <p id="uploadSubtitle">
-
-                    or
-
-                </p>
-
-                <input type="file" id="resume" accept=".pdf" multiple hidden>
-
-                <button onclick="document.getElementById('resume').click()">
-
-                    📄 Choose Resume
-
-                </button>
-
-                <p id="selectedFile">
-
-                    No Resume Selected
-
-                </p>
-
+            <div class="hero-visual" aria-hidden="true">
+                <div class="sheet-wrap">
+                    <div class="sheet">
+                        <div class="laser"></div>
+                        <div class="sheet-head">
+                            <span class="avatar"></span>
+                            <div><i class="bar w60"></i><i class="bar w40 soft"></i></div>
+                        </div>
+                        <i class="bar w90"></i><i class="bar w75"></i><i class="bar w85"></i>
+                        <p class="sheet-label">Skills found</p>
+                        <div class="tags">
+                            <span class="tag match">Python</span><span class="tag match">SQL</span>
+                            <span class="tag match">REST APIs</span><span class="tag miss">Docker</span>
+                        </div>
+                        <i class="bar w80"></i><i class="bar w55"></i><i class="bar w70"></i>
+                    </div>
+                    <div class="float f-score"><span class="ring"></span><div><small>ATS score</small><b>Strong match</b></div></div>
+                    <div class="float f-skill"><small>Skills</small><i class="meter"><u style="--w:92%"></u></i></div>
+                    <div class="float f-verdict"><i class="fa-solid fa-circle-check"></i> Shortlist</div>
+                    <span class="sample">Sample</span>
+                </div>
             </div>
-
         </section>
 
+        <!-- Capability strip -->
+        <section class="marquee" aria-label="What you get">
+            <div class="marquee-track">
+                <span><i class="fa-solid fa-file-pdf"></i> PDF parsing</span>
+                <span><i class="fa-solid fa-layer-group"></i> Batch upload</span>
+                <span><i class="fa-solid fa-chart-simple"></i> 6-factor ATS score</span>
+                <span><i class="fa-solid fa-puzzle-piece"></i> Skill gap analysis</span>
+                <span><i class="fa-solid fa-scale-balanced"></i> Hiring verdict</span>
+                <span><i class="fa-solid fa-comments"></i> Interview questions</span>
+                <span><i class="fa-solid fa-file-arrow-down"></i> PDF and Excel export</span>
+                <span><i class="fa-solid fa-file-pdf"></i> PDF parsing</span>
+                <span><i class="fa-solid fa-layer-group"></i> Batch upload</span>
+                <span><i class="fa-solid fa-chart-simple"></i> 6-factor ATS score</span>
+                <span><i class="fa-solid fa-puzzle-piece"></i> Skill gap analysis</span>
+                <span><i class="fa-solid fa-scale-balanced"></i> Hiring verdict</span>
+                <span><i class="fa-solid fa-comments"></i> Interview questions</span>
+                <span><i class="fa-solid fa-file-arrow-down"></i> PDF and Excel export</span>
+            </div>
+        </section>
 
-
-        <!-- Job Requirement Form -->
-        <section class="card" id="jobRequirements">
-            <h2>Job Requirements</h2>
-
-            <div class="jd-grid">
-
-                <!-- Job Title -->
-
-                <div class="jd-field">
-
-                    <label>Job Title *</label>
-
-                    <input type="text" id="jobRole" placeholder="Full Stack Developer">
-
+        <!-- Studio -->
+        <section id="analyze" class="studio" data-reveal>
+            <div class="studio-head">
+                <div>
+                    <h2 id="studioTitle">Screen candidates</h2>
+                    <p id="studioSub">Upload several resumes, define the role, and get a ranked shortlist.</p>
                 </div>
-
-                <!-- Department -->
-
-                <div class="jd-field">
-
-                    <label>Department *</label>
-
-                    <select id="department">
-
-                        <option value="">Select Department</option>
-
-                        <option>Engineering</option>
-
-                        <option>Information Technology</option>
-
-                        <option>Data Science</option>
-
-                        <option>Artificial Intelligence</option>
-
-                        <option>Human Resources</option>
-
-                        <option>Finance</option>
-
-                        <option>Marketing</option>
-
-                        <option>Operations</option>
-
-                    </select>
-
-                </div>
-
-                <!-- Experience -->
-
-                <div class="jd-field">
-
-                    <label>Experience *</label>
-
-                    <select id="experience">
-
-                        <option value="">Select Experience</option>
-
-                        <option>Fresher</option>
-
-                        <option>0-1 Years</option>
-
-                        <option>1-3 Years</option>
-
-                        <option>3-5 Years</option>
-
-                        <option>5+ Years</option>
-
-                    </select>
-
-                </div>
-
-                <!-- Education -->
-
-                <div class="jd-field">
-
-                    <label>Education *</label>
-
-                    <select id="education">
-
-                        <option value="">Select Education</option>
-
-                        <option>Diploma</option>
-
-                        <option>Bachelor's Degree</option>
-
-                        <option>Master's Degree</option>
-
-                        <option>PhD</option>
-
-                    </select>
-
-                </div>
-
+                <ol class="flow">
+                    <li class="flow-step" data-step="upload">Upload</li>
+                    <li class="flow-step" data-step="role">Role</li>
+                    <li class="flow-step" data-step="go">Analyze</li>
+                </ol>
+                <div class="flow-meter"><i></i></div>
             </div>
 
+            <div class="work-grid">
 
-            <div class="jd-grid">
+                <div class="pane upload-pane">
+                    <h2 id="uploadHeading">Upload Resumes</h2>
 
-                <div class="jd-field">
+                    <div class="drop-area" id="dropArea">
+                        <span class="drop-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                        <h3 id="uploadTitle">Drag &amp; Drop Resume Here</h3>
+                        <p id="uploadSubtitle">or</p>
+                        <input type="file" id="resume" accept=".pdf" multiple hidden>
+                        <button type="button" onclick="document.getElementById('resume').click()">📄 Choose Resume</button>
+                        <p id="selectedFile">No Resume Selected</p>
+                    </div>
 
-                    <label>Required Skills *</label>
+                    <ul id="fileList" class="file-list"></ul>
+                </div>
 
-                    <textarea id="requiredSkills" placeholder="Java
+                <div class="pane" id="jobRequirements">
+                    <h2>Job requirements</h2>
+
+                    <div class="jd-grid">
+                        <div class="jd-field wide">
+                            <label for="jobRole">Job title *</label>
+                            <input type="text" id="jobRole" placeholder="Full Stack Developer">
+                        </div>
+
+                        <div class="jd-field">
+                            <label for="department">Department *</label>
+                            <select id="department">
+                                <option value="">Select Department</option>
+                                <option>Engineering</option>
+                                <option>Information Technology</option>
+                                <option>Data Science</option>
+                                <option>Artificial Intelligence</option>
+                                <option>Human Resources</option>
+                                <option>Finance</option>
+                                <option>Marketing</option>
+                                <option>Operations</option>
+                            </select>
+                        </div>
+
+                        <div class="jd-field">
+                            <label for="experience">Experience *</label>
+                            <select id="experience">
+                                <option value="">Select Experience</option>
+                                <option>Fresher</option>
+                                <option>0-1 Years</option>
+                                <option>1-3 Years</option>
+                                <option>3-5 Years</option>
+                                <option>5+ Years</option>
+                            </select>
+                        </div>
+
+                        <div class="jd-field wide">
+                            <label for="education">Education *</label>
+                            <select id="education">
+                                <option value="">Select Education</option>
+                                <option>Diploma</option>
+                                <option>Bachelor's Degree</option>
+                                <option>Master's Degree</option>
+                                <option>PhD</option>
+                            </select>
+                        </div>
+
+                        <div class="jd-field wide">
+                            <label for="requiredSkills">Required skills * <em id="skillCount">one per line</em></label>
+                            <textarea id="requiredSkills" placeholder="Java
 Spring Boot
 SQL"></textarea>
-
-                </div>
-
-            </div>
-
-
-
-        </section>
-        <!-- Analyze Button -->
-
-        <div class="center">
-
-            <button class="analyzeBtn" onclick="uploadResume()">
-
-                Analyze Resume
-
-            </button>
-
-        </div>
-
-        <!-- Processing Timeline -->
-
-        <div class="timeline-card">
-
-            <h3>Processing Timeline</h3>
-
-            <div id="step1" class="timeline-step">✔ Resume Uploaded</div>
-
-            <div id="step2" class="timeline-step">✔ PDF Parsed</div>
-
-            <div id="step3" class="timeline-step">✔ Candidate Details</div>
-
-            <div id="step4" class="timeline-step">✔ Skill Matching</div>
-
-            <div id="step5" class="timeline-step">✔ ATS Score</div>
-
-            <div id="step6" class="timeline-step">✔ Report Generated</div>
-
-        </div>
-
-        <p id="statusText" class="statusText"></p>
-
-        <!-- =========================
-     HR Dashboard
-========================= -->
-
-        <section id="hrDashboard" class="card hidden">
-
-            <h2>Recruiter Dashboard</h2>
-
-            <!-- Statistics -->
-
-            <div class="stats-grid">
-
-                <div class="stat-card">
-
-                    <h4>Total Candidates</h4>
-
-                    <h2 id="totalCandidates">0</h2>
-
-                </div>
-
-                <div class="stat-card">
-
-                    <h4>Average ATS</h4>
-
-                    <h2 id="averageATS">0%</h2>
-
-                </div>
-
-                <div class="stat-card">
-
-                    <h4>Top Candidate</h4>
-
-                    <h2 id="topCandidate">-</h2>
-
-                </div>
-
-                <div class="stat-card">
-
-                    <h4>Recommended</h4>
-
-                    <h2 id="recommendedCount">0</h2>
-
-                </div>
-
-            </div>
-
-            <div class="dashboard-grid">
-
-                <div class="ranking-card">
-
-                    <h3>Candidate Ranking</h3>
-
-                    <table class="candidate-table">
-
-                        <thead>
-
-                            <tr>
-
-                                <th>Rank</th>
-
-                                <th>Name</th>
-
-                                <th>ATS</th>
-
-                                <th>Role</th>
-
-                                <th>Status</th>
-
-                                <th>Action</th>
-
-                            </tr>
-
-                        </thead>
-
-                        <tbody id="candidateTableBody">
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-                <div class="top-card">
-
-                    <h3>⭐ AI Recommendation</h3>
-
-                    <div id="topCandidateCard">
-
-                        Run an analysis to see the best candidate.
-
+                            <div id="skillSuggest" class="suggest" hidden></div>
+                        </div>
                     </div>
-
                 </div>
-
             </div>
 
-            <div class="recent-card">
-
-                <h3>Recent Analysis</h3>
-
-                <div id="recentAnalysis">
-
-                    No analysis yet.
-
+            <div class="action-bar">
+                <div class="ready">
+                    <span class="ready-dot"></span>
+                    <span id="readyText">Add a PDF to begin</span>
                 </div>
-
+                <button class="analyzeBtn" onclick="uploadResume()">Analyze Candidates</button>
             </div>
-
         </section>
 
-        <!-- Candidate Report -->
-
-        <section class="analysis-card" id="candidateModal" style="display:none;">
-            <div style="margin-bottom:20px;">
-
-                <button id="backDashboard" class="viewBtn">
-
-                    ← Back to Dashboard
-
-                </button>
-
-            </div>
-            <div class="analysis-header">
-
-                <h2>
-
-                    Candidate Analysis
-
-                </h2>
-
+        <!-- Results -->
+        <section id="results-area" class="results-area">
+            <div class="results-head">
+                <h2>Results</h2>
+                <button type="button" id="resetAnalysis" class="ghost-btn"><i class="fa-solid fa-rotate-right"></i> New analysis</button>
             </div>
 
+            <div class="timeline-card">
+                <div id="step1" class="timeline-step">Uploaded</div>
+                <div id="step2" class="timeline-step">PDF parsed</div>
+                <div id="step3" class="timeline-step">Details found</div>
+                <div id="step4" class="timeline-step">Skills matched</div>
+                <div id="step5" class="timeline-step">ATS scored</div>
+                <div id="step6" class="timeline-step">Report ready</div>
+            </div>
+            <p id="statusText" class="statusText"></p>
 
+            <!-- Recruiter dashboard -->
+            <section id="hrDashboard" class="card hidden">
 
-            <div class="analysis-grid">
-
-                <!-- Left -->
-
-                <div class="info-card">
-
-                    <h3>
-
-                        Candidate Details
-
-                    </h3>
-
-
-
-                    <p>
-
-                        <strong>Name</strong>
-
-                        <span id="candidateName">
-
-                            -
-
-                        </span>
-
-                    </p>
-
-
-
-                    <p>
-
-                        <strong>Email</strong>
-
-                        <span id="candidateEmail">
-
-                            -
-
-                        </span>
-
-                    </p>
-
-
-
-                    <p>
-
-                        <strong>Phone</strong>
-
-                        <span id="candidatePhone">
-
-                            -
-
-                        </span>
-
-                    </p>
-
-
-
-                    <p>
-
-                        <strong>Resume</strong>
-
-                        <span id="resumeFile">
-
-                            -
-
-                        </span>
-
-                    </p>
-
-                    <p>
-                        <strong>Experience</strong>
-                        <span id="candidateExperience"></span>
-                    </p>
-
-                    <p>
-                        <strong>Education</strong>
-                        <span id="candidateEducation"></span>
-                    </p>
-
-                    <p>
-                        <strong>Predicted Role</strong>
-                        <span id="predictedRole">-</span>
-                    </p>
-
+                <div class="stats-grid">
+                    <div class="stat-card"><h4>Candidates</h4><h2 id="totalCandidates">0</h2></div>
+                    <div class="stat-card"><h4>Average ATS</h4><h2 id="averageATS">0%</h2></div>
+                    <div class="stat-card"><h4>Top candidate</h4><h2 id="topCandidate">-</h2></div>
+                    <div class="stat-card"><h4>Recommended</h4><h2 id="recommendedCount">0</h2></div>
                 </div>
 
-
-
-                <!-- Right -->
-
-                <div class="score-card">
-
-                    <h3>
-
-                        ATS Score
-
-                    </h3>
-
-
-
-                    <div class="circle">
-
-                        <div class="circle-inner">
-
-                            <span id="atsScore">
-
-                                0%
-
-                            </span>
-
+                <div class="dashboard-grid">
+                    <div class="ranking-card">
+                        <h3>Candidate ranking</h3>
+                        <div class="table-wrap">
+                            <table class="candidate-table">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Name</th>
+                                        <th>ATS</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="candidateTableBody"></tbody>
+                            </table>
                         </div>
-
                     </div>
 
+                    <div class="top-card">
+                        <h3>⭐ AI recommendation</h3>
+                        <div id="topCandidateCard">Run an analysis to see the best candidate.</div>
+                    </div>
+                </div>
 
+                <div class="recent-card">
+                    <h3>Recent analysis</h3>
+                    <div id="recentAnalysis">No analysis yet.</div>
+                </div>
+            </section>
 
-                    <p id="recommendation" class="recommendation">
+            <!-- Candidate report -->
+            <section class="analysis-card" id="candidateModal" style="display:none;">
 
-                        Waiting For Analysis
+                <div class="analysis-header">
+                    <h2>Candidate analysis</h2>
+                    <button id="backDashboard" class="viewBtn">← Back to Dashboard</button>
+                </div>
 
-                    </p>
+                <div class="analysis-grid">
 
-                    <div class="ats-breakdown">
-
-                        <div class="ats-item">
-
-                            <div class="ats-label">
-
-                                <span>Skills</span>
-
-                                <span id="skillScore">0%</span>
-
-                            </div>
-
-                            <div class="progress">
-
-                                <div id="skillBar" class="progress-fill"></div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="ats-item">
-
-                            <div class="ats-label">
-
-                                <span>Experience</span>
-
-                                <span id="experienceScore">0%</span>
-
-                            </div>
-
-                            <div class="progress">
-
-                                <div id="experienceBar" class="progress-fill"></div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="ats-item">
-
-                            <div class="ats-label">
-
-                                <span>Education</span>
-
-                                <span id="educationScore">0%</span>
-
-                            </div>
-
-                            <div class="progress">
-
-                                <div id="educationBar" class="progress-fill"></div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="ats-item">
-
-                            <div class="ats-label">
-
-                                <span>Projects</span>
-
-                                <span id="projectScore">0%</span>
-
-                            </div>
-
-                            <div class="progress">
-
-                                <div id="projectBar" class="progress-fill"></div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="ats-item">
-
-                            <div class="ats-label">
-
-                                <span>Resume Quality</span>
-
-                                <span id="qualityScore">0%</span>
-
-                            </div>
-
-                            <div class="progress">
-
-                                <div id="qualityBar" class="progress-fill"></div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="ats-item">
-
-                            <div class="ats-label">
-
-                                <span>Certificates</span>
-
-                                <span id="certificateScore">0%</span>
-
-                            </div>
-
-                            <div class="progress">
-
-                                <div id="certificateBar" class="progress-fill"></div>
-
-                            </div>
-
-                        </div>
-
+                    <div class="info-card">
+                        <h3>Candidate details</h3>
+                        <p><strong>Name</strong><span id="candidateName">-</span></p>
+                        <p><strong>Email</strong><span id="candidateEmail">-</span></p>
+                        <p><strong>Phone</strong><span id="candidatePhone">-</span></p>
+                        <p><strong>Resume</strong><span id="resumeFile">-</span></p>
+                        <p><strong>Experience</strong><span id="candidateExperience"></span></p>
+                        <p><strong>Education</strong><span id="candidateEducation"></span></p>
+                        <p><strong>Predicted Role</strong><span id="predictedRole">-</span></p>
                     </div>
 
+                    <div class="score-card">
+                        <div class="score-top">
+                            <div class="circle">
+                                <div class="circle-inner"><span id="atsScore">0%</span></div>
+                            </div>
+                            <div>
+                                <h3>ATS score</h3>
+                                <p id="recommendation" class="recommendation">Waiting For Analysis</p>
+                            </div>
+                        </div>
+
+                        <div class="ats-breakdown">
+                            <div class="ats-item">
+                                <div class="ats-label"><span>Skills</span><span id="skillScore">0%</span></div>
+                                <div class="progress"><div id="skillBar" class="progress-fill"></div></div>
+                            </div>
+                            <div class="ats-item">
+                                <div class="ats-label"><span>Experience</span><span id="experienceScore">0%</span></div>
+                                <div class="progress"><div id="experienceBar" class="progress-fill"></div></div>
+                            </div>
+                            <div class="ats-item">
+                                <div class="ats-label"><span>Education</span><span id="educationScore">0%</span></div>
+                                <div class="progress"><div id="educationBar" class="progress-fill"></div></div>
+                            </div>
+                            <div class="ats-item">
+                                <div class="ats-label"><span>Projects</span><span id="projectScore">0%</span></div>
+                                <div class="progress"><div id="projectBar" class="progress-fill"></div></div>
+                            </div>
+                            <div class="ats-item">
+                                <div class="ats-label"><span>Resume Quality</span><span id="qualityScore">0%</span></div>
+                                <div class="progress"><div id="qualityBar" class="progress-fill"></div></div>
+                            </div>
+                            <div class="ats-item">
+                                <div class="ats-label"><span>Certificates</span><span id="certificateScore">0%</span></div>
+                                <div class="progress"><div id="certificateBar" class="progress-fill"></div></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-            </div>
+                <div class="skills-container">
+                    <div class="skills-card good">
+                        <h3>Matched skills</h3>
+                        <div id="matchedSkills"></div>
+                    </div>
+                    <div class="skills-card bad">
+                        <h3>Missing skills</h3>
+                        <div id="missingSkills"></div>
+                    </div>
+                </div>
 
-
-
-            <!-- Skills -->
-
-            <div class="skills-container">
-
-                <div class="skills-card">
-
-                    <h3>
-
-                        Matched Skills
-
-                    </h3>
-
-                    <div id="matchedSkills">
-
+                <!-- Order matters for script.js: strengths, weaknesses, suggestions, verdict, questions -->
+                <div class="feedback-grid">
+                    <div class="feedback-card">
+                        <h3>✅ Strengths</h3>
+                        <ul id="strengths"></ul>
                     </div>
 
-                </div>
-
-
-
-                <div class="skills-card">
-
-                    <h3>
-
-                        Missing Skills
-
-                    </h3>
-
-                    <div id="missingSkills">
-
+                    <div class="feedback-card">
+                        <h3>⚠ Weaknesses</h3>
+                        <ul id="weaknesses"></ul>
                     </div>
 
-                </div>
-
-            </div>
-
-            <div class="feedback-grid">
-
-                <div class="feedback-card">
-                    <h3>✅ Strengths</h3>
-                    <ul id="strengths"></ul>
-                </div>
-
-                <div class="feedback-card">
-                    <h3>⚠ Weaknesses</h3>
-                    <ul id="weaknesses"></ul>
-                </div>
-
-                <div class="feedback-card">
-                    <h3>💡 Suggestions</h3>
-                    <ul id="suggestions"></ul>
-                </div>
-
-                <div class="feedback-card">
-
-                    <h3>🤖 AI Hiring Verdict</h3>
-
-                    <h2 id="hiringStatus">-</h2>
-
-                    <div class="verdict-info">
-
-                        <div class="verdict-row">
-                            <strong>Confidence</strong>
-                            <span id="hiringConfidence"></span>
-                        </div>
-
-                        <div class="verdict-row">
-                            <strong>Risk Level</strong>
-                            <span id="hiringRisk"></span>
-                        </div>
-
-                        <div class="verdict-row">
-                            <strong>Decision</strong>
-                            <span id="hiringDecision"></span>
-                        </div>
-
-                        <div class="verdict-section">
-
-                            <strong>Recruiter Notes</strong>
-
-                            <p id="hiringNotes"></p>
-
-                        </div>
-
-                        <div class="verdict-section">
-
-                            <strong>Reasons</strong>
-
-                            <ul id="hiringReasons"></ul>
-
-                        </div>
-
+                    <div class="feedback-card">
+                        <h3>💡 Suggestions</h3>
+                        <ul id="suggestions"></ul>
                     </div>
 
+                    <div class="feedback-card verdict">
+                        <h3>🤖 AI hiring verdict</h3>
+                        <h2 id="hiringStatus">-</h2>
+                        <div class="verdict-info">
+                            <div class="verdict-row"><strong>Confidence</strong><span id="hiringConfidence"></span></div>
+                            <div class="verdict-row"><strong>Risk Level</strong><span id="hiringRisk"></span></div>
+                            <div class="verdict-row"><strong>Decision</strong><span id="hiringDecision"></span></div>
+                            <div class="verdict-section">
+                                <strong>Recruiter Notes</strong>
+                                <p id="hiringNotes"></p>
+                            </div>
+                            <div class="verdict-section">
+                                <strong>Reasons</strong>
+                                <ul id="hiringReasons"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feedback-card full-width">
+                        <h3>🎯 Interview questions</h3>
+                        <ul id="interviewQuestions"></ul>
+                    </div>
                 </div>
 
-                <div class="feedback-card full-width">
-                    <h3>🎯 Interview Questions</h3>
-                    <ul id="interviewQuestions"></ul>
+                <div class="resume-preview">
+                    <h3>AI resume summary</h3>
+                    <div id="resumeSummary">Upload a resume to generate summary.</div>
                 </div>
+            </section>
 
+            <section id="results"></section>
+
+            <div class="report-actions">
+                <button id="downloadBtn"><i class="fa-solid fa-download"></i> Download ATS Report</button>
+                <button id="exportCSVBtn" class="hidden"><i class="fa-solid fa-file-excel"></i> Export Excel</button>
             </div>
-
-
-
-            <!-- Resume Preview -->
-
-            <div class="resume-preview">
-
-                <h3>
-
-                    AI Resume Summary
-
-                </h3>
-
-                <div id="resumeSummary">
-
-                    Upload a resume to generate summary.
-
-                </div>
-
-            </div>
-
         </section>
+    </main>
 
-        <section id="results"></section>
+    <footer class="foot">AI Resume Screening System · HTML, CSS, JavaScript and Flask</footer>
 
-        <div class="report-actions">
-
-            <button id="downloadBtn">
-                <i class="fa-solid fa-download"></i>
-                Download ATS Report
-            </button>
-
-            <button id="exportCSVBtn" class="hidden">
-                <i class="fa-solid fa-file-csv"></i>
-                Export Excel
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <div id="settingsMenu" class="settings-menu">
-
-        <button id="toggleTheme">
-
-            🌙 Toggle Theme
-
-        </button>
-
-        <button id="resetAnalysis">
-
-            🗑 Reset Analysis
-
-        </button>
-
-        <button id="aboutProject">
-
-            ℹ About Project
-
-        </button>
-
-    </div>
-
-    <!-- jsPDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-    <!-- AutoTable -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
-
     <script src="script.js"></script>
-
+    <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#fff;color:#0f172a;font:600 1.1rem sans-serif;text-align:center;padding:24px">ResumeIQ needs JavaScript to run. Please enable it and reload.</p></noscript>
 </body>
-
 </html>

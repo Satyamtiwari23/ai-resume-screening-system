@@ -1,8 +1,19 @@
+
+import os
+from dotenv import load_dotenv
+
+# Load backend/.env BEFORE importing auth.py
+BASE_BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
+
+load_dotenv(
+    os.path.join(BASE_BACKEND_DIR, ".env")
+)
+
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-import os
 
 from utils.pdf_reader import extract_text
+from auth import auth_bp
 
 from utils.parser import (
     extract_name,
@@ -17,6 +28,7 @@ from utils.ats import calculate_score
 from utils.resume_analyzer import analyze_resume
 from utils.role_predictor import predict_role
 
+
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 print("=" * 50)
 print(BASE_DIR)
@@ -25,7 +37,20 @@ print(os.path.exists(os.path.join(BASE_DIR, "frontend", "templates", "index.html
 print("=" * 50)
 
 app = Flask(__name__)
+
+from flask import send_from_directory
+
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend")
+
+@app.route("/app/")
+@app.route("/app/<path:name>")
+def serve_frontend(name="index.html"):
+    return send_from_directory(FRONTEND_DIR, name)
+
+
 CORS(app)
+
+app.register_blueprint(auth_bp)
 
 UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
